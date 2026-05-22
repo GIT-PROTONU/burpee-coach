@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Burpee Coach — 3D Pose Tracking</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🏋️ Burpee Coach</h1>
+    <span class="sub">Real-time 3D pose tracking · counts FULL vs HALF burpees · scores your form · 100% on-device</span>
+  </header>
+
+  <main>
+    <!-- camera + skeleton overlay -->
+    <section class="stage-wrap">
+      <div id="stage" class="stage">
+        <video id="cam" playsinline muted></video>
+        <canvas id="overlay"></canvas>
+      </div>
+      <div id="banner" class="banner">Press Start and allow the camera</div>
+      <div class="corner">
+        <span>FPS <b id="fps">–</b></span>
+        <span id="status">idle</span>
+      </div>
+      <pre id="debug" hidden></pre>
+    </section>
+
+    <!-- scoreboard + controls -->
+    <aside class="panel">
+      <div class="counters">
+        <div class="counter full"><span class="n" id="full">0</span><span class="l">FULL</span></div>
+        <div class="counter half"><span class="n" id="half">0</span><span class="l">HALF</span></div>
+        <div class="counter total"><span class="n" id="total">0</span><span class="l">TOTAL</span></div>
+        <div class="counter jumps"><span class="n" id="jumps">0</span><span class="l">JUMPS</span></div>
+      </div>
+
+      <div class="avg-row">Session avg form: <b id="avg">–</b>/100</div>
+      <div class="jump-row">Jump height — last <b id="jumpCm">–</b> · best <b id="jumpMax">–</b></div>
+
+      <div id="lastCard" class="last-card">
+        <div class="last-head">
+          <span>Last rep</span>
+          <span id="lastType" class="badge">—</span>
+          <span id="lastScore" class="score">–</span>
+        </div>
+        <ul id="cues" class="cues"></ul>
+      </div>
+
+      <div class="controls">
+        <button id="startBtn" class="primary">▶ Start</button>
+        <button id="resetBtn">↺ Reset</button>
+      </div>
+
+      <div class="settings">
+        <label>Source
+          <select id="srcSel">
+            <option value="sample" selected>Sample video</option>
+            <option value="webcam">Webcam</option>
+          </select>
+        </label>
+        <label>Upload <input type="file" id="fileInput" accept="video/*" /></label>
+        <label>Camera <select id="camSel"></select></label>
+        <label>Model
+          <select id="modelSel">
+            <option value="lite" selected>Lite (low-power, fastest)</option>
+            <option value="full">Full (more accurate)</option>
+          </select>
+        </label>
+        <label>Strictness
+          <select id="strictSel">
+            <option value="easy">Easy</option>
+            <option value="normal" selected>Normal</option>
+            <option value="strict">Strict</option>
+          </select>
+        </label>
+        <label class="chk"><input type="checkbox" id="soundChk" checked /> Rep sound</label>
+        <label class="chk"><input type="checkbox" id="debugChk" /> Debug overlay</label>
+      </div>
+
+      <p class="hint">Tip: stand <b>side-on</b> to the camera, full body in frame, 2–3 m away. Space = start/pause · R = reset.</p>
+    </aside>
+  </main>
+
+  <script type="module" src="pose.js"></script>
+</body>
+</html>

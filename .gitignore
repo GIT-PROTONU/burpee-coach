@@ -1,0 +1,17 @@
+# Personal / large sample footage — kept out of the repo
+*.mp4
+*.mov
+*.webm
+*.m4v
+*.mkv
+*.avi
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
